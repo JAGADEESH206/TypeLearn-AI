@@ -113,15 +113,19 @@ export function useTypingGame(text: string, duration: number, targetWpm: number)
           const newCharStatuses = { ...prev.charStatuses };
           const word = prev.words[0];
           if (word) {
-            newCharStatuses[0] = { 0: e.key === word[0] ? "correct" : "incorrect" };
+            newCharStatuses[0] = {
+  0: e.key.toLowerCase() === word[0].toLowerCase()
+    ? "correct"
+    : "incorrect"
+};
           }
           return {
             ...prev,
             isActive: true,
             currentInput: e.key,
             totalCharsTyped: 1,
-            correctCharsTyped: e.key === word?.[0] ? 1 : 0,
-            accuracy: e.key === word?.[0] ? 100 : 0,
+            correctCharsTyped: e.key.toLowerCase() === word?.[0]?.toLowerCase() ? 1 : 0,
+accuracy: e.key.toLowerCase() === word?.[0]?.toLowerCase() ? 100 : 0,
             charStatuses: newCharStatuses,
           };
         }
@@ -220,7 +224,8 @@ export function useTypingGame(text: string, duration: number, targetWpm: number)
           const newInput = prev.currentInput + e.key;
           const word = prev.words[prev.currentWordIndex];
           const charIndex = newInput.length - 1;
-          const isCharCorrect = e.key === word?.[charIndex];
+          const isCharCorrect =
+  e.key.toLowerCase() === word?.[charIndex]?.toLowerCase();
 
           const newCharStatuses = { ...prev.charStatuses };
           if (!newCharStatuses[prev.currentWordIndex]) newCharStatuses[prev.currentWordIndex] = {};
