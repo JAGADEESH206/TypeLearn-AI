@@ -224,6 +224,13 @@ accuracy: e.key.toLowerCase() === word?.[0]?.toLowerCase() ? 100 : 0,
           const newInput = prev.currentInput + e.key;
           const word = prev.words[prev.currentWordIndex];
           const charIndex = newInput.length - 1;
+          console.log("TYPING DEBUG:", {
+  pressed: e.key,
+  expected: word?.[charIndex],
+  word: word,
+  charIndex: charIndex,
+  currentInput: prev.currentInput,
+});
           const isCharCorrect =
   e.key.toLowerCase() === word?.[charIndex]?.toLowerCase();
 
