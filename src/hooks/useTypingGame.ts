@@ -101,9 +101,12 @@ export function useTypingGame(text: string, duration: number, targetWpm: number)
   }, [duration]);
 
   const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      setState((prev) => {
-        if (prev.isFinished) return prev;
+  (e: KeyboardEvent) => {
+    // Ignore Ctrl, Alt and Command shortcuts
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    setState((prev) => {
+      if (prev.isFinished) return prev;
 
         if (!prev.isActive && e.key.length === 1) {
           startTimer();
